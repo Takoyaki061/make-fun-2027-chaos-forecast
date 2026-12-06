@@ -16,8 +16,13 @@ OUTPUT_PATH = "/output/entry.txt"
 
 def main() -> None:
     line = LINE.strip()
+    assert line == LINE, "entry line has leading/trailing whitespace"
     assert 1 <= len(line) <= 140, f"entry is {len(line)} chars, must be 1-140"
     assert "\n" not in line, "entry must be a single line"
+    assert not line.endswith((" ", "\t")), "entry has trailing whitespace"
+    assert line.endswith("."), (
+        f"entry must end with a period, got {line[-12:]!r}"
+    )
     out_dir = os.path.dirname(OUTPUT_PATH)
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
